@@ -114,7 +114,55 @@ class VolController extends Controller
 
         return view('adminvolshistorique', compact('vols'));
     }
- } 
 
             
+    public function getVolsApi()
+    {
+        $vols = Vol::all();
+        return response()->json([
+            'success' => true,
+            'data' => $vols
+        ], 200);
+    }
+  
+    public function storeReservationApi(Request $request) {
+        $request->validate([
+            'vol_id' => 'required',
+            'nom' => 'required',
+            'prenom' => 'required',
+            'telephone' => 'required',
+            'classe' => 'required',
+            'nombre_places' => 'required|integer|min:1',
+            'paiement' => 'required'
+        ]);
 
+        // Création de la réservation (exactement comme sur le Web)
+        $reservation = new \App\Models\Reservation();
+        $reservation->vol_id = $request->vol_id;
+        $reservation->nom = $request->nom;
+        $reservation->prenom = $request->prenom;
+        $reservation->email = $request->email; // Reçu du mobile
+        $reservation->telephone = $request->telephone;
+        $reservation->classe = $request->classe;
+        $reservation->nombre_places = $request->nombre_places;
+        $reservation->paiement = $request->paiement;
+        $reservation->save();
+
+        return response()->json(['status' => 'success', 'message' => 'Réservation enregistrée !']);
+    }
+ 
+        public function getMyBookings(Request $request)
+    {
+        $email = 'user@test.com'; 
+        
+        $bookings = \App\Models\Reservation::with('vol')
+                    ->where('email', $email)
+                    ->orderBy('created_at', 'desc')
+                    ->get();
+
+        return response()->json([
+            'status' => 'success',
+            'data' => $bookings
+        ]);
+    }
+}
