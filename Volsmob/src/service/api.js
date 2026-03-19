@@ -1,4 +1,5 @@
-export const BASE_URL = "http://192.168.1.233:8000/api"; 
+// export const BASE_URL = "http://192.168.1.233:8000/api"; 
+export const BASE_URL = "http://192.168.2.233:8000/api"; 
 
 export const apiService = {
 
@@ -29,7 +30,7 @@ export const apiService = {
         return json.data || json;
     },
     
-    // 4. Réservation (BookingScreen) - Ajouté pour centraliser
+    // 4. Réservation (BookingScreen) 
     storeReservation: async (bookingData) => {
         const response = await fetch(`${BASE_URL}/reserver-mobile`, {
             method: 'POST',

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { StyleSheet, Text, View, TextInput, TouchableOpacity, ScrollView, Alert, SafeAreaView, KeyboardAvoidingView, Platform, Image } from 'react-native';
+import { StyleSheet, Text, View, TextInput, TouchableOpacity, ScrollView, Alert, SafeAreaView, KeyboardAvoidingView, Image } from 'react-native';
 import { BASE_URL } from '../service/api';
 
 export default function BookingScreen({ route, navigation }) {
@@ -49,7 +49,7 @@ export default function BookingScreen({ route, navigation }) {
 
   return (
     <SafeAreaView style={styles.container}>
-      <KeyboardAvoidingView behavior={Platform.OS === "ios" ? "padding" : "height"} style={{ flex: 1 }}>
+      <KeyboardAvoidingView style={{ flex: 1 }}>
         <ScrollView contentContainerStyle={styles.scrollContent}>
           
           <View style={styles.headerCard}>
@@ -108,17 +108,13 @@ export default function BookingScreen({ route, navigation }) {
                 style={[styles.paymentCard, form.paiement === p.id && styles.paymentSelected]} 
                 onPress={() => setForm({...form, paiement: p.id})}
                 >
-                {/* AJOUT DE LA BALISE IMAGE ICI */}
-                <Image source={p.img} style={styles.paymentImage} resizeMode="contain" />
-                
-                <Text style={styles.paymentLabel}>{p.label}</Text>
-
-                {/* Petit badge de validation si sélectionné */}
-                {form.paiement === p.id && (
-                    <View style={styles.checkBadge}>
-                    <Text style={{color: '#fff', fontSize: 10}}>✓</Text>
-                    </View>
-                )}
+                    <Image source={p.img} style={styles.paymentImage} resizeMode="contain" />
+                    <Text style={styles.paymentLabel}>{p.label}</Text>
+                    {form.paiement === p.id && (
+                        <View style={styles.checkBadge}>
+                        <Text style={{color: '#fff', fontSize: 10}}>✓</Text>
+                        </View>
+                    )}
                 </TouchableOpacity>
             ))}
             </View>
@@ -135,28 +131,119 @@ export default function BookingScreen({ route, navigation }) {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#f0f2f5' },
-  scrollContent: { padding: 15 },
-  headerCard: { backgroundColor: '#1a2a6c', padding: 20, borderRadius: 15, marginBottom: 15 },
-  headerTitle: { color: '#fff', fontSize: 18, fontWeight: 'bold' },
-  routeInfo: { flexDirection: 'row', alignItems: 'center', marginTop: 10 },
-  cityText: { color: '#fff', fontSize: 22, fontWeight: 'bold' },
-  planeIcon: { color: '#fff', marginHorizontal: 15, fontSize: 20 },
-  headerSub: { color: 'rgba(255,255,255,0.7)', marginTop: 10, fontSize: 12 },
+  container: { 
+    flex: 1, 
+    backgroundColor: '#f0f2f5' 
+},
+  scrollContent: { 
+    padding: 15 
+},
+  headerCard: { 
+    backgroundColor: '#1a2a6c', 
+    padding: 20, 
+    borderRadius: 15, 
+    marginBottom: 15 
+},
+  headerTitle: { 
+    color: '#fff', 
+    fontSize: 18, 
+    fontWeight: 'bold' 
+},
+  routeInfo: { 
+    flexDirection: 'row', 
+    alignItems: 'center', 
+    marginTop: 10 
+},
+  cityText: { 
+    color: '#fff', 
+    fontSize: 22, 
+    fontWeight: 'bold' 
+},
+  planeIcon: { 
+    color: '#fff', 
+    marginHorizontal: 15, 
+    fontSize: 20 
+},
+  headerSub: { 
+    color: 'rgba(255,255,255,0.7)', 
+    marginTop: 10, 
+    fontSize: 12 
+},
   
-  formCard: { backgroundColor: '#fff', padding: 20, borderRadius: 15, elevation: 3 },
-  sectionTitle: { fontSize: 16, fontWeight: 'bold', color: '#1a2a6c', marginTop: 20, marginBottom: 15, borderBottomWidth: 1, borderBottomColor: '#eee', paddingBottom: 5 },
-  label: { fontSize: 12, color: '#666', fontWeight: 'bold', marginBottom: 5 },
-  input: { backgroundColor: '#f8f9fa', borderWidth: 1, borderColor: '#ddd', padding: 12, borderRadius: 8, marginBottom: 15 },
+  formCard: { 
+    backgroundColor: '#fff', 
+    padding: 20, 
+    borderRadius: 15, 
+    elevation: 3 
+},
+  sectionTitle: { 
+    fontSize: 16, 
+    fontWeight: 'bold', 
+    color: '#1a2a6c', 
+    marginTop: 20, 
+    marginBottom: 15, 
+    borderBottomWidth: 1, 
+    borderBottomColor: '#eee', 
+    paddingBottom: 5 
+},
+  label: { 
+    fontSize: 12, 
+    color: '#666', 
+    fontWeight: 'bold', 
+    marginBottom: 5 
+},
+  input: { 
+    backgroundColor: '#f8f9fa', 
+    borderWidth: 1, 
+    borderColor: '#ddd', 
+    padding: 12, 
+    borderRadius: 8, 
+    marginBottom: 15 
+},
   
-  radioGroup: { flexDirection: 'row', justifyContent: 'space-between', marginBottom: 15 },
-  radioButton: { flex: 1, padding: 10, borderWidth: 1, borderColor: '#ddd', borderRadius: 8, alignItems: 'center', marginHorizontal: 2 },
-  radioSelected: { backgroundColor: '#1a2a6c', borderColor: '#1a2a6c' },
-  radioText: { fontSize: 11, color: '#666' },
-  radioTextSelected: { color: '#fff', fontWeight: 'bold' },
+  radioGroup: { 
+    flexDirection: 'row', 
+    justifyContent: 'space-between', 
+    marginBottom: 15 
+},
+  radioButton: { 
+    flex: 1, 
+    padding: 10, 
+    borderWidth: 1, 
+    borderColor: '#ddd', 
+    borderRadius: 8, 
+    alignItems: 'center', 
+    marginHorizontal: 2 
+},
 
-  paymentGrid: { flexDirection: 'row', justifyContent: 'space-between', marginBottom: 30, marginTop: 10  },
-  paymentCard: { flex: 1, padding: 10, borderWidth: 1, borderColor: '#ddd', borderRadius: 12, alignItems: 'center', marginHorizontal: 5, 
+  radioSelected: { 
+    backgroundColor: '#1a2a6c', 
+    borderColor: '#1a2a6c' 
+},
+  radioText: { 
+    fontSize: 11, 
+    color: '#666' 
+},
+  radioTextSelected: { 
+    color: '#fff', 
+    fontWeight: 'bold' 
+},
+
+  paymentGrid: { 
+    flexDirection: 'row', 
+    justifyContent: 'space-between', 
+    marginBottom: 30, 
+    marginTop: 10  
+},
+ 
+ paymentCard: { 
+    flex: 1, 
+    padding: 10, 
+    borderWidth: 1, 
+    borderColor: '#ddd', 
+    borderRadius: 12, 
+    alignItems: 'center', 
+    marginHorizontal: 5, 
     backgroundColor: '#fff', 
     elevation: 2,
     shadowColor: '#000',
@@ -164,11 +251,27 @@ const styles = StyleSheet.create({
     shadowRadius: 2,
     position: 'relative'
   },
-  paymentSelected: { borderColor: '#1a2a6c', backgroundColor: '#eef2ff', borderWidth: 2 },
-  paymentLabel: { fontSize: 12, fontWeight: 'bold', color: '#333' },
+  paymentSelected: { 
+    borderColor: '#1a2a6c', 
+    backgroundColor: '#eef2ff', 
+    borderWidth: 2 
+},
+  paymentLabel: { 
+    fontSize: 12, 
+    fontWeight: 'bold', 
+    color: '#333' 
+},
 
-  btnSubmit: { backgroundColor: '#1a2a6c', padding: 18, borderRadius: 10, alignItems: 'center' },
-  btnSubmitText: { color: '#fff', fontWeight: 'bold', fontSize: 16 },
+  btnSubmit: { 
+    backgroundColor: '#1a2a6c', 
+    padding: 18, 
+    borderRadius: 10, 
+    alignItems: 'center' 
+},
+  btnSubmitText: { 
+    color: '#fff', 
+    fontWeight: 'bold', 
+    fontSize: 16 },
   
   paymentImage: { 
     width: 40, 

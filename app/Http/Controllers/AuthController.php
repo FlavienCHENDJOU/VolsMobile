@@ -25,7 +25,7 @@ class AuthController extends Controller
             return response()->json([
                 'status' => 'success',
                 'message' => 'Connexion réussie',
-                'token' => 'token_de_test_123', // On simulera un vrai token plus tard
+                'token' => 'token_de_test_123', 
                 'user' => $user
             ]);
         }

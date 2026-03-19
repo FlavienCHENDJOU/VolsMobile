@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { StyleSheet, Text, View, TextInput, TouchableOpacity, ActivityIndicator, Alert, KeyboardAvoidingView, Platform, ScrollView, SafeAreaView } from 'react-native';
+import { StyleSheet, Text, View, TextInput, TouchableOpacity, ActivityIndicator, Alert, KeyboardAvoidingView, ScrollView, SafeAreaView } from 'react-native';
 import { apiService } from '../service/api';
 
 export default function LoginScreen({ navigation }) {
@@ -28,16 +28,11 @@ export default function LoginScreen({ navigation }) {
   };
 
   return (
-    // SafeAreaView empêche le contenu de passer sous les boutons Android ou l'encoche iPhone
     <SafeAreaView style={styles.safeArea}>
-      <KeyboardAvoidingView 
-        behavior={Platform.OS === "ios" ? "padding" : "height"}
-        style={styles.container}
-      >
+      <KeyboardAvoidingView style={styles.container}>
         <ScrollView contentContainerStyle={styles.scrollContent} keyboardShouldPersistTaps="handled">
           <Text style={styles.logo}>✈️ VolsApp</Text>
           <Text style={styles.subtitle}>Connectez-vous pour continuer</Text>
-
           <View style={styles.form}>
             <Text style={styles.label}>Email</Text>
             <TextInput 
@@ -82,13 +77,42 @@ export default function LoginScreen({ navigation }) {
 }
 
 const styles = StyleSheet.create({
-  safeArea: { flex: 1, backgroundColor: '#ffffff' },
-  container: { flex: 1 },
-  scrollContent: { flexGrow: 1, justifyContent: 'center', padding: 20 },
-  logo: { fontSize: 36, fontWeight: 'bold', textAlign: 'center', color: '#007bff' },
-  subtitle: { textAlign: 'center', color: '#666', marginBottom: 30 },
-  form: { width: '100%' },
-  label: { fontSize: 14, fontWeight: '600', color: '#333', marginBottom: 5, marginLeft: 5 },
+  safeArea: { 
+    flex: 1, 
+    backgroundColor: '#ffffff' 
+},
+  container: { 
+    flex: 1 
+},
+  scrollContent: {
+     flexGrow: 1, 
+     justifyContent: 'center', 
+     padding: 20 
+},
+
+  logo: { 
+    fontSize: 36, 
+    fontWeight: 'bold', 
+    textAlign: 'center', 
+    color: '#007bff' 
+},
+  subtitle: { 
+    textAlign: 'center', 
+    color: '#666', 
+    marginBottom: 30 
+},
+  form: { 
+    width: '100%' 
+},
+
+  label: { 
+    fontSize: 14, 
+    fontWeight: '600', 
+    color: '#333', 
+    marginBottom: 5, 
+    marginLeft: 5 
+},
+
   input: { 
     borderWidth: 1, 
     borderColor: '#ddd', 
@@ -98,6 +122,7 @@ const styles = StyleSheet.create({
     fontSize: 16,
     backgroundColor: '#f9f9f9'
   },
+
   button: { 
     backgroundColor: '#007bff', 
     padding: 18, 
@@ -106,7 +131,12 @@ const styles = StyleSheet.create({
     marginTop: 10,
     elevation: 2
   },
-  buttonText: { color: '#ffffff', fontSize: 18, fontWeight: 'bold' }
+  
+  buttonText: { 
+    color: '#ffffff', 
+    fontSize: 18, 
+    fontWeight: 'bold' 
+}
 });
 
 
