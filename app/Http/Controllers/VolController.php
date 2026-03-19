@@ -18,7 +18,6 @@ class VolController extends Controller
         
          $query = Vol::query();
 
-    // Filtres
     if ($request->filled('depart')) {
         $query->whereRaw('LOWER(depart) LIKE ?', ['%' . strtolower($request->depart) . '%']);
     }
@@ -34,7 +33,6 @@ class VolController extends Controller
 
     $vols = $query->orderBy('date_depart')->paginate(50);
 
-    // Requête AJAX (scroll infini) → retourne JSON
     if ($request->ajax()) {
         return response()->json([
             'vols'          => $vols->items(),
@@ -42,7 +40,6 @@ class VolController extends Controller
         ]);
     }
 
-    // Premier chargement → retourne la vue Blade
     return view('vols', compact('vols'));
     }
         
@@ -136,12 +133,11 @@ class VolController extends Controller
             'paiement' => 'required'
         ]);
 
-        // Création de la réservation (exactement comme sur le Web)
         $reservation = new \App\Models\Reservation();
         $reservation->vol_id = $request->vol_id;
         $reservation->nom = $request->nom;
         $reservation->prenom = $request->prenom;
-        $reservation->email = $request->email; // Reçu du mobile
+        $reservation->email = $request->email; 
         $reservation->telephone = $request->telephone;
         $reservation->classe = $request->classe;
         $reservation->nombre_places = $request->nombre_places;
